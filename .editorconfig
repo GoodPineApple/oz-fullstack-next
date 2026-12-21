@@ -1,0 +1,13 @@
+# 편집기마다 같은 모양으로 — 빈칸 2, 줄 끝 LF, 마지막 줄바꿈
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 2
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.md]
+trim_trailing_whitespace = false

@@ -1,0 +1,6 @@
+{
+  // Tailwind 자동 완성이 cn() · cva() 안의 클래스에서도 뜨게(src/shared/ui)
+  "tailwindCSS.classFunctions": ["cn", "cva"],
+  // globals.css의 @theme · @custom-variant를 모르는 규칙이라고 표시하지 않게
+  "files.associations": { "*.css": "tailwindcss" }
+}

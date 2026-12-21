@@ -1,0 +1,48 @@
+{
+  "name": "oz-fullstack-next",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev -p 3201",
+    "build": "next build",
+    "start": "next start -p 3201",
+    "lint": "eslint --max-warnings 0",
+    "typecheck": "next typegen && tsc --noEmit",
+    "check:layers": "node --import ./scripts/alias.mjs scripts/check-layers.mjs",
+    "check:openapi": "node --import ./scripts/alias.mjs scripts/check-openapi.ts",
+    "seed:sql": "node --import ./scripts/alias.mjs scripts/seed-sql.ts",
+    "check:seed": "node --import ./scripts/alias.mjs scripts/seed-sql.ts --check",
+    "db:reset": "node --env-file-if-exists=.env.local --import ./scripts/alias.mjs scripts/db-reset.ts",
+    "test": "node --import ./scripts/alias.mjs --test \"test/**/*.test.ts\"",
+    "test:db": "node --env-file=.env.test --import ./scripts/alias.mjs --test --test-concurrency=1 \"test/http/*.test.ts\"",
+    "check": "npm run lint && npm run check:layers && npm run check:seed && npm run check:openapi && npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "@next/third-parties": "^16.4.6",
+    "@radix-ui/react-slot": "^1.5.4",
+    "bcryptjs": "^3.0.3",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.27.0",
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "redis": "^6.4.0",
+    "sequelize": "^6.37.8",
+    "tailwind-merge": "^3.7.3",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  }
+}

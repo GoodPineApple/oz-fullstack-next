@@ -1,6 +1,6 @@
 # 고른 까닭
 
-짜임을 바꾸기 전에 읽습니다. 바꾸면 여기에 한 줄 더합니다(무엇을 · 왜). 같은 서비스를 React + Express로 나눈 판(oz-fullstack-express)과 함께 정한 스펙에서 달라진 것은 맨 아래 표에 따로 적습니다.
+짜임을 바꾸기 전에 읽습니다. 바꾸면 여기에 한 줄 더합니다(무엇을 · 왜). 같은 서비스를 React + Express로 나눈 판(oz-fullstack-express)과 다르게 한 것은 맨 아래 표에 따로 적습니다.
 
 ## 서버
 
@@ -45,7 +45,7 @@
 | models 두 곳 — `src/models`(화면과 함께) · `src/server/models`(저장 행 · Sequelize) | 입력 규칙 · 권한은 화면과 서버가 같은 파일을 쓰고, 비밀번호 해시 · Sequelize는 서버에만 |
 | 표는 `db/schema.sql` — `sync()`를 쓰지 않음 | 표의 모양을 SQL 파일 하나로 보고 TiDB SQL Editor에서 그대로 실행. `sync()`는 코드가 표를 바꿈 |
 | 예시 데이터는 `data.ts` 한 곳 → memory 모드 · `db/seed.sql` | 두 모드가 같은 데이터. `check:seed`가 seed.sql · schema.sql의 길이와 비교 |
-| 파일 올리기 없음 — 사진은 https 주소 | Vercel의 디스크는 남지 않음(스펙 0절). 파일 저장소(S3 등)와 수업 밖 패키지가 필요해서 |
+| 파일 올리기 없음 — 사진은 https 주소 | Vercel의 디스크는 남지 않음. 파일 저장소(S3 등)와 수업 밖 패키지가 필요해서 |
 
 ## 화면
 
@@ -65,7 +65,7 @@
 | 고른 것 | 까닭 |
 |---|---|
 | `openapi.json` 한 파일을 손으로 고침 | Express 판과 같은 파일 · 같은 주소. `check:openapi`(route.ts 목록 · 글자 수)와 `test/http/openapi.test.ts`(로그인 필요 여부)가 실제와 비교 |
-| `/docs`는 Swagger UI를 jsDelivr에서 읽음(`swagger-ui-dist@5.36.0` · SRI · CSP) | swagger-ui-express는 Express 미들웨어라 쓸 수 없고, swagger-ui-react는 스펙 0절의 패키지 목록 밖. 판을 고정하고 `integrity`로 받은 파일이 바뀌지 않았는지 브라우저가 확인. 인터넷이 없으면 `/docs` 화면은 뜨지 않음(openapi.json은 그대로) |
+| `/docs`는 Swagger UI를 jsDelivr에서 읽음(`swagger-ui-dist@5.36.0` · SRI · CSP) | swagger-ui-express는 Express 미들웨어라 쓸 수 없고, swagger-ui-react는 수업 밖 패키지. 판을 고정하고 `integrity`로 받은 파일이 바뀌지 않았는지 브라우저가 확인. 인터넷이 없으면 `/docs` 화면은 뜨지 않음(openapi.json은 그대로) |
 
 ## 도구
 
@@ -79,15 +79,13 @@
 | npm audit의 uuid 알림(moderate 2건)은 그대로 둠 | sequelize 6.37.8이 uuid 8.3.2를 씀. 알림(GHSA-w5hq-g745-h8pq)은 uuid의 v3 · v5 · v6에 `buf`를 넘길 때의 문제이고, sequelize는 v1 · v4만 부름(`node_modules/sequelize/lib`에서 확인). `npm audit fix --force`는 sequelize를 3.30으로 내리므로 하지 않음 |
 | 방문 통계는 `@next/third-parties/google` | Next.js 문서(Third Party Libraries)의 방법. 같은 문서가 실험(experimental) 단계로 적음 |
 
-## 스펙과 달라진 것
+## Express 판과 다른 것
 
-`선물저장소_백엔드_스펙_1220`(Express 판과 함께 정한 것) 기준입니다.
+같은 서비스를 React + Express로 나눈 판(oz-fullstack-express)과 다르게 한 곳입니다. 본문 한도(32kb)와 500 응답 문장은 Express 판과 같습니다.
 
-| 스펙 | 이 저장소 | 까닭 |
+| Express 판 | 이 저장소 | 까닭 |
 |---|---|---|
-| 2절 : 예상 못 한 오류는 500 「서버 오류」 | 「서버에서 오류가 났습니다」 | Express 판 · 수업 코드(DAY57~60)와 같은 문장 — 화면에 그대로 보여도 뜻이 통하게 |
-| 0절 보안 : `express.json({ limit: '10kb' })` | 본문 한도 32kb | 글 본문이 10,000자까지이고 한글은 한 글자가 3바이트라 10kb로는 4,000자 글도 413 — Express 판과 같음 |
-| 0절 보안 : cors 허용 목록 · helmet · express-rate-limit · `express.json` | 같은 출처 확인 · `next.config.ts` 보안 머리 · `RateLimiter` 포트 · `readJson` | 모두 Express 미들웨어라 Route Handler에서 쓸 수 없음 — 같은 일을 위 표의 방법으로 |
-| 0절 API 문서 : swagger-ui-express | CDN `swagger-ui-dist` + SRI | 위 「API 문서」 |
-| 0절 테스트 : HTTP는 서버를 0번 포트로 켜고 fetch | route.ts의 함수를 표준 Request로 부름 | 위 「도구」 |
-| (스펙에 없음) | JSON이 아닌 본문은 415 | 위 「인증 · 보안」 |
+| cors 허용 목록 · helmet · express-rate-limit · `express.json` | 같은 출처 확인 · `next.config.ts` 보안 머리 · `RateLimiter` 포트 · `readJson` | 모두 Express 미들웨어라 Route Handler에서 쓸 수 없음 — 같은 일을 위 표의 방법으로 |
+| swagger-ui-express | CDN `swagger-ui-dist` + SRI | 위 「API 문서」 |
+| HTTP 시험은 서버를 0번 포트로 켜고 fetch | route.ts의 함수를 표준 Request로 부름 | 위 「도구」 |
+| Content-Type이 JSON이 아니면 `express.json`이 본문을 읽지 않음 | JSON이 아닌 본문은 415 | 위 「인증 · 보안」 |
